@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MultiOS</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Экран загрузки -->
+  <div id="boot" aria-hidden="true">
+    <div class="boot-inner">
+      <div id="boot-logo" class="boot-logo depth">М</div>
+      <div class="boot-bar"><div class="boot-bar-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- Рабочий стол -->
+  <div id="wallpaper">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+    <div class="blob b4"></div>
+  </div>
+
+  <div id="desktop-icons"></div>
+
+  <!-- Меню-бар -->
+  <div id="menubar" class="pywebview-drag-region">
+    <div class="menubar-left">
+      <button id="mb-logo" class="menubar-btn logo-btn" title="О MultiOS">М</button>
+      <span id="mb-app" class="mb-appname">Finder</span>
+      <nav id="mb-menus" class="mb-menus"></nav>
+    </div>
+    <div class="menubar-right pywebview-drag-region">
+      <button id="mb-account" class="menubar-btn icon-btn" title="Аккаунт">👤</button>
+      <button id="mb-vm" class="menubar-btn icon-btn" title="Виртуальная машина">🐧</button>
+      <button id="mb-tools" class="menubar-btn icon-btn" title="Инструменты">🔍</button>
+      <button id="mb-cc" class="menubar-btn icon-btn" title="Пункт управления">⏻</button>
+      <div class="mb-pill">100%</div>
+      <div class="mb-pill" id="mb-battery">🔋 100%</div>
+      <button id="mb-clock" class="menubar-btn clock-btn"></button>
+    </div>
+  </div>
+
+  <!-- Траффик-лайты окна MultiOS -->
+  <div id="os-traffic" class="os-traffic">
+    <button data-a="win_close" class="tl tl-red" title="Закрыть"></button>
+    <button data-a="win_minimize" class="tl tl-yellow" title="Свернуть"></button>
+    <button data-a="win_toggle_max" class="tl tl-green" title="Развернуть"></button>
+  </div>
+
+  <!-- Пункт управления -->
+  <div id="control-center" class="panel" hidden>
+    <div class="cc-top">
+      <div class="cc-toggle-row">
+        <div class="cc-toggle" id="cc-wifi"><div class="cc-toggle-knob"></div><span>Wi-Fi</span></div>
+        <div class="cc-toggle" id="cc-bt"><div class="cc-toggle-knob"></div><span>Bluetooth</span></div>
+      </div>
+      <div class="cc-toggle cc-wide" id="cc-dark"><div class="cc-toggle-knob"></div><span>Тёмный режим</span></div>
+    </div>
+    <div class="cc-group" id="cc-brightness-warp">
+      <label>🌞 Яркость</label><input id="cc-brightness" type="range" min="40" max="140" value="100">
+    </div>
+    <div class="cc-group">
+      <label>Фон</label>
+      <div id="cc-wallpapers" class="cc-wallpapers"></div>
+    </div>
+  </div>
+
+  <!-- Спотлайт -->
+  <div id="spotlight" class="spotlight" hidden>
+    <div class="spot-box">
+      <div class="spot-fields">
+        <svg class="spot-glass" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><line x1="14.8" y1="14.8" x2="20" y2="20" stroke="currentColor" stroke-width="2"/></svg>
+        <input id="spot-input" type="text" placeholder="Поиск приложений, арифметика…" autocomplete="off">
+      </div>
+      <div id="spot-results" class="spot-results"></div>
+      <div id="spot-empty" class="spot-empty">Введите запрос</div>
+    </div>
+  </div>
+
+  <!-- Контекстное меню -->
+  <div id="ctx-menu" class="ctx-menu" hidden></div>
+
+  <!-- Окна приложений -->
+  <div id="windows"></div>
+
+  <!-- Док -->
+  <div id="dock-wrap">
+    <div id="dock"></div>
+  </div>
+
+  <!-- Тосты -->
+  <div id="toasts"></div>
+
+  <!-- Диалоги (модальные) -->
+  <div id="dialog-root"></div>
+
+  <!-- Регистрация по номеру -->
+  <div id="signup" class="signup" hidden>
+    <div class="signup-card">
+      <div class="signup-logo">М</div>
+      <h1 class="signup-title">Добро пожаловать в MultiOS</h1>
+      <div class="signup-sub">Введите номер телефона, чтобы войти или создать аккаунт</div>
+      <div id="signup-phone-step">
+        <div class="signup-field">
+          <span class="signup-prefix">+7</span>
+          <input id="signup-phone" type="tel" inputmode="numeric" placeholder="(999) 000-00-00" autocomplete="off" maxlength="18">
+        </div>
+        <button id="signup-next" class="signup-btn">Получить код</button>
+      </div>
+      <div id="signup-code-step" hidden>
+        <div class="signup-phone-line">Код отправлен на <b id="signup-phone-show"></b></div>
+        <div class="signup-hint">SMS в демо-режиме не приходят — тестовый код: <b id="signup-test-code">0000</b></div>
+        <div class="signup-field signup-code-field">
+          <input id="signup-code" type="text" inputmode="numeric" placeholder="••••" autocomplete="off" maxlength="4">
+        </div>
+        <button id="signup-verify" class="signup-btn">Войти</button>
+        <button id="signup-back" class="signup-link">Изменить номер</button>
+      </div>
+      <div class="signup-divider"><span>или</span></div>
+      <button id="signup-skip" class="signup-skip">Продолжить без регистрации</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="apps-extra.js"></script>
+</body>
+</html>
