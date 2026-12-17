@@ -21,6 +21,9 @@ KERNEL_CANDIDATES = [
     os.path.join(APP_DIR, "kernel", "multios-kernel.exe"),
     os.path.join(APP_DIR, "multios-kernel.exe"),
     os.path.join(APP_DIR, "bin", "multios-kernel.exe"),
+    # Готовая сборка, если проект запущен из-под папки, где Windows не даёт создавать файлы
+    os.path.join(os.environ.get("USERPROFILE", os.path.expanduser("~")), "MultiOS-App", "kernel", "multios-kernel.exe"),
+    os.path.join(os.environ.get("LOCALAPPDATA", os.path.expanduser("~")), "Temp", "gigatool", "osbuild", "target", "release", "multios-kernel.exe"),
 ]
 
 CREATE_NO_WINDOW = 0x08000000 if os.name == "nt" else 0
